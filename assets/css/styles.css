@@ -518,7 +518,8 @@ html:not(.js) .signal { display: none; }
 /* Team: one small row between the call to action and the footer. */
 .team { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .team__list { margin-top: 1rem; gap: 1.25rem; }
-@media (min-width: 640px) { .team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+@media (min-width: 640px) { .team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2.5rem; } }
+@media (min-width: 1024px) { .team__list { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1.75rem; } }
 
 /* ---------- Work: a wall of posts ----------
    Filled by the script from posts.js. Columns are ruled off with the same dashed line as the
