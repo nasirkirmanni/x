@@ -4,6 +4,7 @@
     { "path": "/api/cal-tomorrow", "schedule": "0 17 * * *" }
   ],
   "redirects": [
+    { "source": "/about", "destination": "/", "permanent": false },
     {
       "source": "/((?!api/).*)",
       "has": [{ "type": "host", "value": "www.aezmo.com" }],

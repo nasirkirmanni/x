@@ -28,6 +28,10 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `api/cal-tomorrow.js` | The nightly Cal.com job (see "Booking rules" below). |
 | `vercel.json` | Clean URLs, the redirects to aezmo.com, and the nightly job's schedule. |
 
+## The About page (hidden for now)
+
+Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` from the three About links in `index.html`, and remove the `/about` line from `redirects` in `vercel.json`.
+
 ## Set the name
 
 The name is **Aezmo**, set as `name` in `assets/js/site.config.js`. From there it appears in the header, the footer and the browser tab. If `name` is empty, the header shows the mark and "Tech & Fintech Creators" instead.
