@@ -255,7 +255,7 @@
       const n = $('.sec-head .tag', sec);
       if (n) n.textContent = two(i + 1);
     });
-    $$('.menu__n').forEach((n, i) => { n.textContent = two(i + 1); });
+    $$('.menu__n:not(:empty)').forEach((n, i) => { n.textContent = two(i + 1); });
 
     // The section was hidden while the page loaded, so the page has only now reached its
     // full length. A link that points straight at a section is followed again.
@@ -367,7 +367,7 @@
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false, false); });
   }
 
-  /* ---------- About statement: words light up as you read down ---------- */
+  /* ---------- Position and About statements: words light up as you read down ---------- */
   function statement() {
     const el = $('[data-words]');
     if (!el || reduced()) return;

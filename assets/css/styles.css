@@ -470,10 +470,20 @@ html:not(.js) .burger { display: none; } /* the menu needs JS; without it the pa
   .interlude.is-live .interlude__line > .interlude__b { color: var(--white); }
 }
 
-/* ---------- 01 About ---------- */
+/* ---------- 01 Position ---------- */
 /* Words start grey and turn white as you read down (set by JS), as on terafab.ai. */
-.about .statement { max-width: 24em; }
+.position .statement { max-width: 24em; }
 .statement .mw { transition: opacity .3s linear; }
+.notes { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.notes li { padding-top: 1.1rem; border-top: 1px solid var(--line-2); }
+.notes__t { margin-bottom: .35rem; font-size: .9375rem; font-weight: 500; color: var(--white); }
+.notes p { font-size: .9375rem; color: var(--mute); max-width: 26em; }
+@media (min-width: 768px) { .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+
+/* ---------- The About page (about.html) ---------- */
+.about-top { padding-block: calc(var(--nav-h) + clamp(3rem, 7vw, 5.5rem)) clamp(2rem, 4vw, 3rem); }
+.about .statement { max-width: 24em; }
+.beliefs__list--plain .belief { grid-template-columns: minmax(0, 1fr); }
 
 /* The feed runs in from the left and three clear lines leave on the right. The canvas draws
    the lines; the mark in its ring sits at --node, which the script reads too. */

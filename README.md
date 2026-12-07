@@ -1,6 +1,6 @@
 # Agency website
 
-A single-page static site. No build step and no dependencies: plain HTML, CSS and JavaScript.
+A static site: one main page, plus About and Privacy. No build step and no dependencies: plain HTML, CSS and JavaScript.
 
 ## Live site
 
@@ -19,6 +19,7 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | File | What it holds |
 |---|---|
 | `index.html` | All structure and wording. Each section starts with a comment such as `<!-- 03 Management -->`. |
+| `about.html` | The About page, at aezmo.com/about. Its navigation and footer are copies of the ones in `index.html`, so change both. |
 | `assets/css/styles.css` | All styling. Colours, fonts and spacing are variables at the top. |
 | `assets/js/main.js` | Motion and behaviour: the hero figure, scroll effects, menu, accordions, form. |
 | `assets/js/site.config.js` | **The agency name, contact details and form address.** |

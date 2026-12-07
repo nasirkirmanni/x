@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aezmo · About</title>
+  <meta name="description" content="Aezmo represents technology and fintech creators on X: who we are, why we exist and who you deal with.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aezmo">
+  <meta property="og:title" content="About Aezmo">
+  <meta property="og:description" content="Aezmo represents technology and fintech creators on X: who we are, why we exist and who you deal with.">
+  <meta property="og:url" content="https://aezmo.com/about">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://aezmo.com/about">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- One typeface for everything: Inter. Its optical-size axis gives the tighter display cut at large sizes. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="assets/js/site.config.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path vector-effect="non-scaling-stroke" d="M5.21 5.21 18.79 18.79M7.05 3.37 20.63 16.95M3.37 7.05 16.95 20.63"/>
+        <path vector-effect="non-scaling-stroke" d="M18.79 5.21 14.97 9.03M9.03 14.97 5.21 18.79M20.63 7.05 16.81 10.87M10.87 16.81 7.05 20.63M16.95 3.37 13.13 7.19M7.19 13.13 3.37 16.95"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="guides" aria-hidden="true"><div class="guides__in"></div></div>
+
+  <!-- ============ Navigation: one floating bar ============ -->
+  <header class="nav" data-nav>
+    <div class="wrap">
+      <div class="nav__bar">
+        <a class="brand" href="/" aria-label="Aezmo home">
+          <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="brand__name" data-site="name"></span>
+          <span class="brand__desc">Tech &amp; Fintech Creators</span>
+        </a>
+
+        <nav class="rnav" aria-label="Primary">
+          <ol class="rnav__list">
+            <li><a href="/#talent">Talent</a></li>
+            <li><a href="/#management">Management</a></li>
+            <li><a href="/#process">Process</a></li>
+            <li><a href="/#beliefs">Beliefs</a></li>
+            <li><a href="/about" aria-current="page">About</a></li>
+          </ol>
+        </nav>
+
+        <div class="nav__end">
+          <a class="btn btn--sm" href="/#book"><span class="btn__label">Book a call</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+            <span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu__in wrap">
+      <ol class="menu__list">
+        <li><a href="/#position"><span class="menu__n">01</span>Position</a></li>
+        <li><a href="/#talent"><span class="menu__n">02</span>Talent</a></li>
+        <li><a href="/#management"><span class="menu__n">03</span>Management</a></li>
+        <li><a href="/#process"><span class="menu__n">04</span>Process</a></li>
+        <li><a href="/#standard"><span class="menu__n">05</span>Standard</a></li>
+        <li><a href="/#beliefs"><span class="menu__n">06</span>Beliefs</a></li>
+        <li><a href="/#faq"><span class="menu__n">07</span>Questions</a></li>
+        <li><a href="/about" aria-current="page"><span class="menu__n"></span>About</a></li>
+      </ol>
+      <div class="menu__foot">
+        <a class="btn" href="/#book"><span class="btn__label">Book a call</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="/#book">Partnership enquiries</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ Opening ============
+         The headline and its drawing: the whole feed runs in from the left, most of it fades,
+         and three clear lines leave the other side of the mark (signal() in main.js). -->
+    <section class="about-top">
+      <div class="wrap">
+        <p class="status" data-intro>About Aezmo</p>
+        <h1 class="display hero__title" data-split data-intro-title><span class="hl">Everyone posts.</span> <span class="hl"><em>A few get read.</em></span></h1>
+
+        <figure class="signal" data-signal data-reveal aria-hidden="true">
+          <canvas class="signal__lines"></canvas>
+          <span class="signal__node"><svg focusable="false"><use href="#mark"/></svg></span>
+          <span class="signal__label signal__label--in">The feed</span>
+          <span class="signal__label signal__label--out">The few</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Who we are ============ -->
+    <section class="section about" id="who">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="tag tag--on">Who we are</span><span class="sec-head__rule"></span>
+        </header>
+
+        <h2 class="sr-only">Who we are</h2>
+        <p class="statement" data-words>The few are engineers, founders and analysts who do their thinking out loud on X, and the people building technology and moving money read them first. Aezmo exists to represent them: properly, selectively, and for the long term.</p>
+
+        <dl class="facts">
+          <div data-reveal><dt>Who it's for</dt><dd>Technology and fintech creators on X.</dd></div>
+          <div data-reveal style="--d:80ms"><dt>What we do</dt><dd>Full management and representation.</dd></div>
+          <div data-reveal style="--d:160ms"><dt>The roster</dt><dd>Small on purpose, so everyone on it gets our full attention.</dd></div>
+          <div data-reveal style="--d:240ms"><dt>Who you deal with</dt><dd><a href="https://nasirk.com" target="_blank" rel="noopener">Nasir Kirmani</a>, from the first call on.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Why we exist ============
+         Four lines that light up as you scroll, like Beliefs on the main page. -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="tag tag--on">Why we exist</span><span class="sec-head__rule"></span>
+        </header>
+
+        <h2 class="sr-only">Why we exist</h2>
+        <ul class="beliefs__list beliefs__list--plain" data-beliefs>
+          <li class="belief"><p class="belief__t">Actors have agents.</p></li>
+          <li class="belief"><p class="belief__t">Authors have agents.</p></li>
+          <li class="belief"><p class="belief__t">Athletes have agents.</p></li>
+          <li class="belief"><p class="belief__t">The people tech and finance listen to on X mostly answer their own DMs.</p></li>
+        </ul>
+
+        <div class="closer" data-reveal>
+          <p class="closer__line">If that's you, <em>we should talk.</em></p>
+          <a class="btn" href="/#book" data-magnetic><span class="btn__label">Book a call</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="foot__brand">
+        <a class="brand" href="/" aria-label="Aezmo home">
+          <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="brand__name" data-site="name"></span>
+          <span class="brand__desc">Tech &amp; Fintech Creators</span>
+        </a>
+        <p>Management and representation for technology and fintech creators on X.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="/#position">Position</a><a href="/#talent">Talent</a><a href="/#management">Management</a><a href="/#process">Process</a><a href="/#standard">Standard</a><a href="/#beliefs">Beliefs</a><a href="/#faq">Questions</a><a href="/about" aria-current="page">About</a><a href="/#book">Book a call</a>
+      </nav>
+      <div class="foot__legal">
+        <p>© <span data-year>2026</span> <span data-site="legal"></span> All rights reserved.</p>
+        <p>Independent. Not affiliated with X Corp. "X" is a trademark of X Corp.</p>
+        <p><a href="/privacy">Privacy</a></p>
+      </div>
+    </div>
+
+    <!-- The word at the very end. Its letters stand on the page's bottom edge. -->
+    <div class="wrap foot__end" aria-hidden="true">
+      <p class="foot__word" data-footword>Represented</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
