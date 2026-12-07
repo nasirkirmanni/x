@@ -515,6 +515,11 @@ html:not(.js) .signal { display: none; }
 @media (min-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; } }
 @media (min-width: 1024px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+/* Team: one small row between the call to action and the footer. */
+.team { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.team__list { margin-top: 1rem; gap: 1.25rem; }
+@media (min-width: 640px) { .team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+
 /* ---------- Work: a wall of posts ----------
    Filled by the script from posts.js. Columns are ruled off with the same dashed line as the
    page edges, and rows are held apart by space. Every card is a link to the post on X.
