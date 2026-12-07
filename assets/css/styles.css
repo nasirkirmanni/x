@@ -470,15 +470,40 @@ html:not(.js) .burger { display: none; } /* the menu needs JS; without it the pa
   .interlude.is-live .interlude__line > .interlude__b { color: var(--white); }
 }
 
-/* ---------- 01 Position ---------- */
+/* ---------- 01 About ---------- */
 /* Words start grey and turn white as you read down (set by JS), as on terafab.ai. */
-.position .statement { max-width: 24em; }
+.about .statement { max-width: 24em; }
 .statement .mw { transition: opacity .3s linear; }
-.notes { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.notes li { padding-top: 1.1rem; border-top: 1px solid var(--line-2); }
-.notes__t { margin-bottom: .35rem; font-size: .9375rem; font-weight: 500; color: var(--white); }
-.notes p { font-size: .9375rem; color: var(--mute); max-width: 26em; }
-@media (min-width: 768px) { .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+
+/* The feed runs in from the left and three clear lines leave on the right. The canvas draws
+   the lines; the mark in its ring sits at --node, which the script reads too. */
+.signal {
+  --node: 62%;
+  position: relative;
+  height: clamp(13rem, 24vw, 19rem);
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+html:not(.js) .signal { display: none; }
+.signal__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.signal__node {
+  position: absolute; left: var(--node); top: 50%;
+  display: grid; place-items: center;
+  width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem;
+  border: 1px solid var(--line-3); border-radius: 50%;
+}
+.signal__node svg { width: 1.5rem; height: 1.5rem; color: var(--white); }
+.signal__label { position: absolute; font-size: var(--fs-small); line-height: 1.4; }
+.signal__label--in { left: 0; bottom: 0; color: var(--dim); }
+.signal__label--out { right: 0; top: calc(50% + 1.5rem); color: var(--white); }
+
+.facts { display: grid; gap: 1.5rem; margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.facts > div { padding-top: 1.1rem; border-top: 1px solid var(--line-2); }
+.facts dt { margin-bottom: .35rem; font-size: var(--fs-small); color: var(--dim); }
+.facts dd { margin: 0; max-width: 22em; font-size: .9375rem; color: var(--paper); text-wrap: pretty; }
+.facts a { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: .25em; transition: text-decoration-color var(--t-fast); }
+.facts a:hover { text-decoration-color: currentColor; }
+@media (min-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; } }
+@media (min-width: 1024px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Work: a wall of posts ----------
    Filled by the script from posts.js. Columns are ruled off with the same dashed line as the

@@ -367,7 +367,7 @@
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false, false); });
   }
 
-  /* ---------- Position statement: words light up as you read down ---------- */
+  /* ---------- About statement: words light up as you read down ---------- */
   function statement() {
     const el = $('[data-words]');
     if (!el || reduced()) return;
@@ -392,6 +392,104 @@
       last = lit;
       for (let i = 0; i < spans.length; i++) spans[i].style.opacity = (0.28 + 0.72 * clamp(lit - i)).toFixed(3);
     });
+  }
+
+  /* ---------- About figure: the feed goes in, a few voices come out ----------
+     Restless hairlines run from the left edge towards the mark and fade before they reach
+     it. Three of them brighten instead, pass through, and leave straight and level, with a
+     small light moving along each. Runs only while on screen; one still frame with
+     reduced motion. */
+  function signal() {
+    const fig = $('[data-signal]');
+    if (!fig) return;
+    const canvas = $('canvas', fig);
+    const node = $('.signal__node', fig);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const KEPT = 3, GAP = 7;
+    let w = 0, h = 0, nx = 0, ring = 0, lines = [], raf = 0, seen = false, clock = 0, prev = 0;
+
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = fig.clientWidth; h = fig.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nx = node.offsetLeft + node.offsetWidth / 2;
+      ring = node.offsetWidth / 2;
+      const count = w < 640 ? 19 : 31;
+      const kept = [0.2, 0.55, 0.83].map((f) => Math.round(f * (count - 1)));
+      lines = Array.from({ length: count }, (_, i) => ({
+        from: ((i / (count - 1)) - 0.5) * h * 0.72,
+        out: kept.indexOf(i),
+        seed: i * 2.399,
+        amp: h * (0.035 + 0.03 * Math.abs(Math.sin(i * 1.7)))
+      }));
+    };
+
+    // Height of a line at u: 0 at the left edge, 1 at the ring.
+    const yAt = (line, u, t) => {
+      const level = (line.out < 0 ? line.from * 0.12 : (line.out - 1) * GAP);
+      const calm = 1 - smooth(u);
+      const x = u * (nx - ring) / 90;
+      const restless = Math.sin(x * 1.9 + line.seed + t * 0.9) + 0.6 * Math.sin(x * 4.3 - line.seed * 1.6 + t * 1.4);
+      return h / 2 + lerp(level, line.from, calm) + restless * line.amp * calm;
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      lines.forEach((line) => {
+        const kept = line.out >= 0;
+        // The three kept lines meet the ring on its curve, not at its leftmost point.
+        const reach = kept ? Math.sqrt(ring * ring - ((line.out - 1) * GAP) ** 2) : ring;
+        const end = nx - reach;
+        const ink = ctx.createLinearGradient(0, 0, end, 0);
+        ink.addColorStop(0, 'rgba(255,255,255,0)');
+        ink.addColorStop(0.12, 'rgba(255,255,255,' + (kept ? 0.34 : 0.27) + ')');
+        ink.addColorStop(0.55, 'rgba(255,255,255,' + (kept ? 0.65 : 0.27) + ')');
+        ink.addColorStop(kept ? 1 : 0.9, 'rgba(255,255,255,' + (kept ? 0.95 : 0) + ')');
+        ctx.strokeStyle = ink;
+        ctx.beginPath();
+        const steps = Math.ceil(end / 6);
+        for (let s = 0; s <= steps; s++) {
+          const u = s / steps;
+          ctx.lineTo(u * end, yAt(line, u, t));
+        }
+        ctx.stroke();
+        if (!kept) return;
+
+        const y = h / 2 + (line.out - 1) * GAP;
+        const start = nx + reach;
+        ctx.strokeStyle = 'rgba(255,255,255,.9)';
+        ctx.beginPath(); ctx.moveTo(start, y); ctx.lineTo(w, y); ctx.stroke();
+
+        if (reduced()) return;
+        const p = (t * 0.32 + line.out * 0.37) % 1;
+        ctx.globalAlpha = Math.min(1, p * 8, (1 - p) * 8);
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(lerp(start, w - 3, p), y, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    };
+
+    const frame = (now) => {
+      clock += Math.min(now - prev, 50) / 1000;
+      prev = now;
+      draw(clock);
+      raf = requestAnimationFrame(frame);
+    };
+    const update = () => {
+      cancelAnimationFrame(raf);
+      if (seen && !reduced()) { prev = performance.now(); raf = requestAnimationFrame(frame); }
+      else draw(clock);
+    };
+
+    size();
+    update();
+    resizeFns.push(() => { size(); draw(clock); });
+    mqReduce.addEventListener('change', update);
+    if (!('IntersectionObserver' in window)) { seen = true; update(); return; }
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; update(); }).observe(fig);
   }
 
   /* ---------- The line under the hero: a light that passes over it, turn by turn ----------
@@ -1380,6 +1478,7 @@
   wall();
   splitHeadlines();
   statement();
+  signal();
   interlude();
   reveals();
   navigation();
