@@ -8,7 +8,7 @@ https://aezmo.com
 
 It is hosted on Vercel, in the project `tech-fintech-creators`. The GitHub repo is connected to that project, so every push to `main` redeploys the site. To deploy by hand from this folder, run `vercel deploy --prod`.
 
-The domain is registered at GoDaddy, which also runs its DNS: two A records for `@` (216.198.79.1 and 64.29.17.1) and a CNAME for `www` pointing at Vercel. `www.aezmo.com` and the old Vercel addresses (`tech-fintech-creators.vercel.app`, `ai-creator-management.vercel.app`) forward to https://aezmo.com. Those rules are in `vercel.json`.
+The domain is registered at GoDaddy, which also runs its DNS: two A records for `@` (216.198.79.1 and 64.29.17.1), a CNAME for `www` pointing at Vercel, and a TXT record for `@` that starts `google-site-verification=`. That TXT record proves to Google Search Console that the domain is yours: do not delete it. `www.aezmo.com` and the old Vercel addresses (`tech-fintech-creators.vercel.app`, `ai-creator-management.vercel.app`) forward to https://aezmo.com. Those rules are in `vercel.json`.
 
 ## View it locally
 
@@ -105,7 +105,8 @@ Rules worth keeping:
 - [x] A privacy notice page (`privacy.html`, served at /privacy), linked under the form and in the footer. Keep its promises: delete call requests after 12 months unless you work together, and answer data requests within a month. Update it if you add a tool that handles visitor data.
 - [x] Commercial terms in the Questions section confirmed (16 Nov 2026): commission-based pay and exclusive representation
 - [x] A share image (`og:image`) for social previews: `assets/img/og.png` (9 Dec 2026)
-- [ ] Google Search Console and Bing Webmaster Tools connected, and `sitemap.xml` submitted in both
+- [x] Google Search Console: aezmo.com added as a Domain property, verified by the TXT record, and `sitemap.xml` submitted (9 Dec 2026)
+- [ ] Bing Webmaster Tools connected, and `sitemap.xml` submitted there
 - [ ] The final logo. The current mark is a placeholder; have the final one checked against existing trademarks.
 - [ ] Tested on a real iPhone, an Android phone, Safari and Firefox
 - [x] Hosting (Vercel, 16 Nov 2026)
