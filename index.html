@@ -1,20 +1,56 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-name">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aezmo · Tech &amp; Fintech Creator Management on X</title>
-  <meta name="description" content="A management and representation agency for technology and fintech creators on X. Book a call to talk about representation.">
+  <meta name="description" content="Aezmo is a management and representation agency for technology and fintech creators on X. Book a call to talk about representation.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aezmo">
-  <meta property="og:title" content="Management for the voices of tech and fintech">
-  <meta property="og:description" content="A management and representation agency for technology and fintech creators on X.">
+  <meta property="og:title" content="Aezmo · Management for the voices of tech and fintech">
+  <meta property="og:description" content="Aezmo is a management and representation agency for technology and fintech creators on X.">
   <meta property="og:url" content="https://aezmo.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://aezmo.com/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hollywood has its agents. X has Aezmo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aezmo.com/assets/img/og.png">
   <link rel="canonical" href="https://aezmo.com/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- What Aezmo is, for search engines and assistants. Keep the name and the description
+       here the same as the ones people read on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aezmo.com/#organization",
+        "name": "Aezmo",
+        "url": "https://aezmo.com/",
+        "logo": "https://aezmo.com/assets/img/logo.png",
+        "image": "https://aezmo.com/assets/img/og.png",
+        "description": "Aezmo is a management and representation agency for technology and fintech creators on X.",
+        "slogan": "Hollywood has its agents. X has Aezmo."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aezmo.com/#website",
+        "name": "Aezmo",
+        "url": "https://aezmo.com/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://aezmo.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,13 +94,12 @@
       <div class="nav__bar">
         <a class="brand" href="#top" aria-label="Back to top">
           <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
-          <span class="brand__name" data-site="name"></span>
+          <span class="brand__name" data-site="name">Aezmo</span>
           <span class="brand__desc">Tech &amp; Fintech Creators</span>
         </a>
 
         <nav class="rnav" aria-label="Primary">
           <ol class="rnav__list">
-            <li hidden data-wall-link><a href="#work" data-spy="work">Work</a></li>
             <li><a href="#talent" data-spy="talent">Talent</a></li>
             <li><a href="#management" data-spy="management">Management</a></li>
             <li><a href="#process" data-spy="process">Process</a></li>
@@ -88,7 +123,6 @@
     <div class="menu__in wrap">
       <ol class="menu__list">
         <li><a href="#position"><span class="menu__n">01</span>Position</a></li>
-        <li hidden data-wall-link><a href="#work"><span class="menu__n">02</span>Work</a></li>
         <li><a href="#talent"><span class="menu__n">02</span>Talent</a></li>
         <li><a href="#management"><span class="menu__n">03</span>Management</a></li>
         <li><a href="#process"><span class="menu__n">04</span>Process</a></li>
@@ -115,7 +149,7 @@
 
         <h1 class="display hero__title" data-split data-intro-title><span class="hl">Management for the voices</span> <span class="hl"><em>of tech &amp; fintech.</em></span></h1>
 
-        <p class="hero__lede" data-intro>A management and representation agency for technology and fintech creators on X. We take on a small number of people, and we look after them fully.</p>
+        <p class="hero__lede" data-intro>Aezmo is a management and representation agency for technology and fintech creators on X. We take on a small number of people, and we look after them fully.</p>
 
         <div class="hero__cta" data-intro>
           <a class="btn" href="#book" data-magnetic><span class="btn__label">Book a call</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -161,24 +195,8 @@
       </div>
     </section>
 
-    <!-- ============ Work: a wall of posts ============
-         Hidden until assets/js/posts.js lists real posts. The script then fills the wall,
-         shows the section and its navigation links, and renumbers the sections after it. -->
-    <section class="section work" id="work" data-section data-wall hidden>
-      <div class="wrap">
-        <header class="sec-head" data-reveal>
-          <span class="tag">02</span><span class="tag tag--on">Work</span><span class="sec-head__rule"></span>
-        </header>
-
-        <div class="split-head">
-          <h2 class="display h2" data-split data-reveal>The work, <em>in public</em></h2>
-          <p class="lead" data-reveal style="--d:120ms">Posts from the people we represent. Select any post to open it on X.</p>
-        </div>
-
-        <ol class="wall" data-wall-list></ol>
-        <p class="tag wall__note" data-wall-note></p>
-      </div>
-    </section>
+    <!-- Work, a wall of posts, goes here. wall() in main.js builds the section and its links
+         once assets/js/posts.js lists real posts. Until then the page has no trace of it. -->
 
     <!-- ============ 02 Talent ============ -->
     <section class="section talent" id="talent" data-section>
@@ -578,7 +596,7 @@
             <svg class="form__done-mark" aria-hidden="true"><use href="#mark"/></svg>
             <h3 class="statement statement--sm">Received.</h3>
             <p>Thank you. We will email you to set a time for the call.</p>
-            <p class="form__demo" data-form-demo hidden>Preview mode: this form is not connected to an inbox yet, so nothing was sent.</p>
+            <p class="form__demo" data-form-demo hidden></p>
           </div>
         </div>
 
@@ -597,16 +615,16 @@
       <div class="foot__brand">
         <a class="brand" href="#top" aria-label="Back to top">
           <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
-          <span class="brand__name" data-site="name"></span>
+          <span class="brand__name" data-site="name">Aezmo</span>
           <span class="brand__desc">Tech &amp; Fintech Creators</span>
         </a>
         <p>Management and representation for technology and fintech creators on X.</p>
       </div>
       <nav class="foot__nav" aria-label="Footer">
-        <a href="#position">Position</a><a href="#work" hidden data-wall-link>Work</a><a href="#talent">Talent</a><a href="#management">Management</a><a href="#process">Process</a><a href="#standard">Standard</a><a href="#beliefs">Beliefs</a><a href="#faq">Questions</a><a href="/about" hidden data-about-link>About</a><a href="#book">Book a call</a>
+        <a href="#position">Position</a><a href="#talent">Talent</a><a href="#management">Management</a><a href="#process">Process</a><a href="#standard">Standard</a><a href="#beliefs">Beliefs</a><a href="#faq">Questions</a><a href="/about" hidden data-about-link>About</a><a href="#book">Book a call</a>
       </nav>
       <div class="foot__legal">
-        <p>© <span data-year>2026</span> <span data-site="legal"></span> All rights reserved.</p>
+        <p>© <span data-year>2026</span> <span data-site="legal">Aezmo.</span> All rights reserved.</p>
         <p>Independent. Not affiliated with X Corp. "X" is a trademark of X Corp.</p>
         <p><a href="/privacy">Privacy</a></p>
       </div>

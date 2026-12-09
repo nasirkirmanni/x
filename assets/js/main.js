@@ -63,14 +63,12 @@
   }
 
   /* ---------- Work: a wall of posts, filled from posts.js ----------
-     The section stays off the page until posts.js lists real posts. Adding ?wall=sample
-     to the address fills it with placeholder cards instead, to check the layout. */
+     The section and its three links are built here and are not written in index.html, so
+     the page carries none of their words until posts.js lists real posts. Adding
+     ?wall=sample to the address fills it with placeholder cards instead, to check the layout. */
   function wall() {
-    const section = $('[data-wall]');
-    if (!section) return;
-    const list = $('[data-wall-list]', section);
-    const note = $('[data-wall-note]', section);
-    const links = $$('[data-wall-link]');
+    const position = $('#position');   // the wall is the second section, right after Position
+    if (!position) return;
     const data = window.POSTS || {};
     const sample = new URLSearchParams(window.location.search).get('wall') === 'sample';
 
@@ -94,11 +92,31 @@
       ]
       : (Array.isArray(data.items) ? data.items : []).filter((p) => p && p.name && p.handle && onX(p.url));
 
-    if (!list || !posts.length) {
-      section.remove();
-      links.forEach((el) => el.remove());
-      return;
-    }
+    if (!posts.length) return;
+
+    position.insertAdjacentHTML('afterend', `
+    <section class="section work" id="work" data-section data-wall>
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="tag">02</span><span class="tag tag--on">Work</span><span class="sec-head__rule"></span>
+        </header>
+
+        <div class="split-head">
+          <h2 class="display h2" data-split data-reveal>The work, <em>in public</em></h2>
+          <p class="lead" data-reveal style="--d:120ms">Posts from the people we represent. Select any post to open it on X.</p>
+        </div>
+
+        <ol class="wall" data-wall-list></ol>
+        <p class="tag wall__note" data-wall-note></p>
+      </div>
+    </section>`);
+    const place = (selector, where, html) => { const at = $(selector); if (at) at.insertAdjacentHTML(where, html); };
+    place('.rnav__list', 'afterbegin', '<li><a href="#work" data-spy="work">Work</a></li>');
+    place('.menu__list li', 'afterend', '<li><a href="#work"><span class="menu__n">02</span>Work</a></li>');
+    place('.foot__nav a[href="#position"]', 'afterend', '<a href="#work">Work</a>');
+    const section = $('[data-wall]');
+    const list = $('[data-wall-list]', section);
+    const note = $('[data-wall-note]', section);
 
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, cls, text) => {
@@ -247,17 +265,15 @@
     else if (figures) note.textContent = 'Figures as shown on X' + (asOf ? ' on ' + asOf : '') + '.';
     else note.remove();
 
-    // Show the section and its links, then number every section in page order.
+    // Number every section in page order, now that the wall is one of them.
     const two = (n) => String(n).padStart(2, '0');
-    section.hidden = false;
-    links.forEach((link) => { link.hidden = false; });
     $$('main [data-section]').forEach((sec, i) => {
       const n = $('.sec-head .tag', sec);
       if (n) n.textContent = two(i + 1);
     });
     $$('.menu__n:not(:empty)').forEach((n, i) => { n.textContent = two(i + 1); });
 
-    // The section was hidden while the page loaded, so the page has only now reached its
+    // The section was not on the page while it loaded, so the page has only now reached its
     // full length. A link that points straight at a section is followed again.
     const hash = window.location.hash.slice(1);
     const entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
@@ -1442,7 +1458,10 @@
           if (!res.ok) throw new Error('Request failed: ' + res.status);
         } else {
           // Preview mode: nothing is sent, and the confirmation says so.
-          if (demo) demo.hidden = false;
+          if (demo) {
+            demo.textContent = 'Preview mode: this form is not connected to an inbox yet, so nothing was sent.';
+            demo.hidden = false;
+          }
           await new Promise((resolve) => setTimeout(resolve, 450));
         }
         form.hidden = true;

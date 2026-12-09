@@ -1,6 +1,6 @@
 # Agency website
 
-A static site: one main page, plus About and Privacy. No build step and no dependencies: plain HTML, CSS and JavaScript.
+A static site: one main page, plus About, Privacy and a "page not found" page. No build step and no dependencies: plain HTML, CSS and JavaScript.
 
 ## Live site
 
@@ -23,20 +23,40 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `assets/css/styles.css` | All styling. Colours, fonts and spacing are variables at the top. |
 | `assets/js/main.js` | Motion and behaviour: the hero figure, scroll effects, menu, accordions, form. |
 | `assets/js/site.config.js` | **The agency name, contact details and form address.** |
-| `assets/js/posts.js` | **The posts shown in the Work section.** Empty for now, so that section is hidden. |
+| `assets/js/posts.js` | **The posts shown in the Work section.** Empty for now, so that section is not on the page. |
 | `assets/img/favicon.svg` | Browser-tab icon (the placeholder mark). |
+| `assets/img/og.png` | The picture shown when a link to the site is shared (1200 × 630). |
+| `assets/img/logo.png` | The mark on a black square (512 × 512). The site data names it as Aezmo's logo. |
+| `404.html` | The "page not found" page. Vercel shows it for any address that does not exist. |
+| `robots.txt` | Tells search engines and AI assistants what they may read. |
+| `sitemap.xml` | The list of pages for search engines. |
 | `api/cal-tomorrow.js` | The nightly Cal.com job (see "Booking rules" below). |
 | `vercel.json` | Clean URLs, the redirects to aezmo.com, and the nightly job's schedule. |
 
 ## The About page (hidden for now)
 
-Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` from the three About links in `index.html`, and remove the `/about` line from `redirects` in `vercel.json`.
+Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` from the three About links in `index.html`, and remove the `/about` line from `redirects` in `vercel.json`. Then add `https://aezmo.com/about` to `sitemap.xml`.
 
 ## Set the name
 
-The name is **Aezmo**, set as `name` in `assets/js/site.config.js`. From there it appears in the header, the footer and the browser tab. If `name` is empty, the header shows the mark and "Tech & Fintech Creators" instead.
+The name is **Aezmo**. It is written in two places, and they must agree:
 
-The `<title>` and `og:site_name` in `index.html` also say Aezmo, so search engines and link previews see the name without running JavaScript. Change them too if the name ever changes. The rest of the text used when the site is shared is in `og:title` and `og:description`.
+- `name` in `assets/js/site.config.js`. The script writes it into the header, the footer and the browser tab. If `name` is empty, the header shows the mark and "Tech & Fintech Creators" instead.
+- The HTML itself, so that search engines, AI assistants and link previews read the name without running JavaScript: the `<title>`, the description, `og:site_name`, `og:title`, `og:description` and the site data in the `<head>` of `index.html`; the header and footer of `index.html` and `about.html`; the first line under the headline; and `privacy.html` and `404.html`.
+
+If the name ever changes, search this folder for "Aezmo" and change every one, then redraw `og.png`.
+
+## Search engines and AI assistants
+
+The site says the same thing about itself everywhere: "Aezmo is a management and representation agency for technology and fintech creators on X." That sentence is the description, the first line under the headline, and the description in the site data. Keep them the same.
+
+- **`robots.txt`** lets every crawler read the site, search engines and AI assistants alike. It only keeps them out of `/api/`, and it points to the sitemap.
+- **`sitemap.xml`** lists the home page and the privacy page. Add a page here when you add one, and change its `lastmod` date when its content really changes.
+- **Site data.** The `<script type="application/ld+json">` block in the `<head>` of `index.html` tells search engines what Aezmo is (an Organization) and what the site is called (a WebSite). It holds only what is true and on the page. It has no social profiles, founder, email or address yet. When Aezmo has official profiles, add them to the Organization as `sameAs`.
+- **Link preview.** `og:image` and `twitter:image` point to `assets/img/og.png`, and `twitter:card` asks X for the large card. Its source, `og-image.html`, is kept outside this repo; it is drawn at 1200 × 630. Sites keep a copy of a preview, so a change can take days to show on links shared before.
+- **The 404 page** has `noindex`, and its links and files start with `/`, because it is shown at whatever address was not found.
+
+The Work section and the form's preview-mode note are built by the script only when they are needed, so the page's source carries no text that visitors cannot see.
 
 ## Connect the form
 
@@ -60,7 +80,7 @@ If the calls ever stop being 30 minutes long, change `SLOT` in `api/cal-tomorrow
 
 A grid of post cards: who posted, the opening words, a still from the post, and its figures. Each card opens the real post on X.
 
-It is **switched off until `assets/js/posts.js` lists at least one post**. With the list empty, the section and its "Work" links are not on the page at all, and the other sections keep their numbers.
+It is **switched off until `assets/js/posts.js` lists at least one post**. With the list empty, the section and its "Work" links are not on the page at all, and the other sections keep their numbers. The section is not written in `index.html`: `wall()` in `assets/js/main.js` builds it and its three links when there are posts.
 
 To see the layout before you have posts, add `?wall=sample` to the address, for example `https://aezmo.com/?wall=sample#work`. That shows placeholder cards, each labelled "Sample".
 
@@ -74,7 +94,7 @@ Rules worth keeping:
 
 - Show only posts you may show: your own, or posts by people you represent who have agreed in writing. A post on this page reads as "this person is our client".
 - Copy figures from the post itself. Do not round up, and update `asOf` when you refresh them.
-- The line under the heading says the posts are from people you represent. If you show your own posts instead, change that line in `index.html`.
+- The line under the heading says the posts are from people you represent. If you show your own posts instead, change that line in `wall()` in `assets/js/main.js`.
 
 ## Before launch
 
@@ -84,7 +104,8 @@ Rules worth keeping:
 - [x] Form connected to Formspree and tested (the test landed in Formspree's Spam folder; check it now and then)
 - [x] A privacy notice page (`privacy.html`, served at /privacy), linked under the form and in the footer. Keep its promises: delete call requests after 12 months unless you work together, and answer data requests within a month. Update it if you add a tool that handles visitor data.
 - [x] Commercial terms in the Questions section confirmed (16 Nov 2026): commission-based pay and exclusive representation
-- [ ] A share image (`og:image`) for social previews
+- [x] A share image (`og:image`) for social previews: `assets/img/og.png` (9 Dec 2026)
+- [ ] Google Search Console and Bing Webmaster Tools connected, and `sitemap.xml` submitted in both
 - [ ] The final logo. The current mark is a placeholder; have the final one checked against existing trademarks.
 - [ ] Tested on a real iPhone, an Android phone, Safari and Firefox
 - [x] Hosting (Vercel, 16 Nov 2026)
@@ -92,4 +113,4 @@ Rules worth keeping:
 
 ## What the site does without JavaScript
 
-Everything is readable. Motion, the mobile menu and form checking are added only when JavaScript runs.
+Everything is readable, the name included. Motion, the mobile menu and form checking are added only when JavaScript runs. The Work section, when it has posts, needs JavaScript.

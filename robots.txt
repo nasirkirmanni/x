@@ -1,0 +1,5 @@
+# aezmo.com is open to search engines and to AI assistants.
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://aezmo.com/sitemap.xml
