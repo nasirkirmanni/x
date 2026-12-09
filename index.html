@@ -36,7 +36,19 @@
         "logo": "https://aezmo.com/assets/img/logo.png",
         "image": "https://aezmo.com/assets/img/og.png",
         "description": "Aezmo is a management and representation agency for technology and fintech creators on X.",
-        "slogan": "Hollywood has its agents. X has Aezmo."
+        "slogan": "Hollywood has its agents. X has Aezmo.",
+        "employee": {
+          "@type": "Person",
+          "name": "Nasir Kirmani",
+          "url": "https://nasirk.com/",
+          "worksFor": {
+            "@id": "https://aezmo.com/#organization"
+          },
+          "sameAs": [
+            "https://x.com/nasirkirmanii",
+            "https://www.linkedin.com/in/nasirmehraj/"
+          ]
+        }
       },
       {
         "@type": "WebSite",
@@ -520,9 +532,11 @@
         <div class="apply__head">
           <h2 class="display h2 apply__title" data-split data-reveal>If the industry reads you first, <em>we should talk.</em></h2>
           <p class="lead" data-reveal style="--d:120ms">Pick a time that suits you. Every call is with a person, not a script.</p>
-          <ul class="contact" data-reveal hidden data-if="contact">
+          <!-- The X profile is written here as well as in site.config.js, so a reader without
+               JavaScript still finds the link. The email line shows once site.config.js has an address. -->
+          <ul class="contact" data-reveal data-if="contact">
             <li hidden data-if="email"><span class="tag">Email</span><a class="link" data-site="email" href="#"></a></li>
-            <li hidden data-if="x"><span class="tag">On X</span><a class="link" data-site="x" href="#" rel="noopener"></a></li>
+            <li data-if="x"><span class="tag">On X</span><a class="link" data-site="x" href="https://x.com/nasirkirmanii" target="_blank" rel="me noopener">@nasirkirmanii</a></li>
           </ul>
         </div>
 

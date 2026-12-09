@@ -14,6 +14,6 @@ window.SITE = {
   name: "Aezmo",
   legalName: "",
   email: "",
-  xHandle: "",
+  xHandle: "nasirkirmanii",
   formEndpoint: "https://formspree.io/f/mrpqjdye"
 };

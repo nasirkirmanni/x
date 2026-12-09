@@ -53,7 +53,8 @@ The site says the same thing about itself everywhere: "Aezmo is a management and
 
 - **`robots.txt`** lets every crawler read the site, search engines and AI assistants alike. It only keeps them out of `/api/`, and it points to the sitemap.
 - **`sitemap.xml`** lists the home page and the privacy page. Add a page here when you add one, and change its `lastmod` date when its content really changes.
-- **Site data.** The `<script type="application/ld+json">` block in the `<head>` of `index.html` tells search engines what Aezmo is (an Organization) and what the site is called (a WebSite). It holds only what is true and on the page. It has no social profiles, founder, email or address yet. When Aezmo has official profiles, add them to the Organization as `sameAs`.
+- **Site data.** The `<script type="application/ld+json">` block in the `<head>` of `index.html` tells search engines what Aezmo is (an Organization) and what the site is called (a WebSite). It holds only what is true. It names one person, Nasir Kirmani, as someone who works at Aezmo (`employee`), with links to nasirk.com, X and LinkedIn, and gives no title. It has no email or address yet. When Aezmo has a page of its own on another site, such as a LinkedIn company page, add that page to the Organization as `sameAs`.
+- **The X profile.** Aezmo's official profile on X is @nasirkirmanii. It is written in three places, and they must agree: `xHandle` in `site.config.js`, the "On X" link in section 08 of `index.html` (there so the link exists without JavaScript), and the site data.
 - **Link preview.** `og:image` and `twitter:image` point to `assets/img/og.png`, and `twitter:card` asks X for the large card. Its source, `og-image.html`, is kept outside this repo; it is drawn at 1200 × 630. Sites keep a copy of a preview, so a change can take days to show on links shared before.
 - **The 404 page** has `noindex`, and its links and files start with `/`, because it is shown at whatever address was not found.
 
@@ -101,7 +102,8 @@ Rules worth keeping:
 
 - [x] Agency name: Aezmo
 - [ ] Legal name for the footer, once the company is registered (until then it shows "Aezmo")
-- [ ] Contact email and X handle in `site.config.js`
+- [x] X handle in `site.config.js`, in the page and in the site data (9 Dec 2026)
+- [ ] Contact email `hello@aezmo.com`. The domain cannot receive mail yet. Once the mailbox works: set `email` in `site.config.js`, write the address into the Email line of section 08 and the privacy page, and add `email` to the Organization in the site data
 - [x] Form connected to Formspree and tested (the test landed in Formspree's Spam folder; check it now and then)
 - [x] A privacy notice page (`privacy.html`, served at /privacy), linked under the form and in the footer. Keep its promises: delete call requests after 12 months unless you work together, and answer data requests within a month. Update it if you add a tool that handles visitor data.
 - [x] Commercial terms in the Questions section confirmed (16 Nov 2026): commission-based pay and exclusive representation
