@@ -30,6 +30,7 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `404.html` | The "page not found" page. Vercel shows it for any address that does not exist. |
 | `robots.txt` | Tells search engines and AI assistants what they may read. |
 | `sitemap.xml` | The list of pages for search engines. |
+| `BingSiteAuth.xml` | Proves to Bing Webmaster Tools that the site is yours. Do not delete it. |
 | `api/cal-tomorrow.js` | The nightly Cal.com job (see "Booking rules" below). |
 | `vercel.json` | Clean URLs, the redirects to aezmo.com, and the nightly job's schedule. |
 
