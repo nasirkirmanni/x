@@ -107,7 +107,7 @@ Rules worth keeping:
 - [x] Commercial terms in the Questions section confirmed (16 Nov 2026): commission-based pay and exclusive representation
 - [x] A share image (`og:image`) for social previews: `assets/img/og.png` (9 Dec 2026)
 - [x] Google Search Console: aezmo.com added as a Domain property, verified by the TXT record, and `sitemap.xml` submitted (9 Dec 2026)
-- [ ] Bing Webmaster Tools connected, and `sitemap.xml` submitted there
+- [x] Bing Webmaster Tools: aezmo.com added by hand, verified by `BingSiteAuth.xml`, and `sitemap.xml` submitted (9 Dec 2026)
 - [ ] The final logo. The current mark is a placeholder; have the final one checked against existing trademarks.
 - [ ] Tested on a real iPhone, an Android phone, Safari and Firefox
 - [x] Hosting (Vercel, 16 Nov 2026)
