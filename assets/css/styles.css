@@ -1188,13 +1188,16 @@ html:not(.js) .flow__art:not([data-art="3"]) { display: none; }
 .privacy-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--dim); }
 
 /* ---------- Notes: notes/index.html and each note. They sit on the privacy page's layout. ---------- */
-/* The clauses, listed straight after the answer. Two columns from 640px, read down and then across. */
+/* The sections, listed straight after the answer. Two columns from 640px, read down and then across.
+   A note with other than ten items sets --toc-rows on the list: half its items, rounded up. */
 .note__toc { display: grid; gap: 0 2.5rem; margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--line); counter-reset: clause; }
 .note__toc li { counter-increment: clause; }
 .note__toc a { display: flex; gap: .85rem; padding-block: .6rem; font-size: .9375rem; color: var(--mute); transition: color var(--t-fast); }
 .note__toc a::before { content: counter(clause, decimal-leading-zero); flex: none; color: var(--dim); font-variant-numeric: tabular-nums; }
 .note__toc a:hover { color: var(--white); }
-@media (min-width: 640px) { .note__toc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; } }
+@media (min-width: 640px) { .note__toc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--toc-rows, 5), auto); grid-auto-flow: column; } }
+/* A note's question, split into lines of about the same length */
+.note__title { text-wrap: balance; }
 .note__how { margin-top: 1.5rem; color: var(--mute); }
 .note__n { display: block; margin-bottom: .4rem; font-size: var(--fs-small); letter-spacing: 0; color: var(--dim); font-variant-numeric: tabular-nums; }
 .note__end { display: grid; gap: .85rem; justify-items: start; margin-top: clamp(2.25rem, 4vw, 3rem); padding-top: clamp(1.25rem, 2vw, 1.5rem); border-top: 1px solid var(--line); color: var(--mute); }

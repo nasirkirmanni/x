@@ -29,6 +29,7 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `assets/img/logo.png` | The mark on a black square (512 × 512). The site data names it as Aezmo's logo. |
 | `notes/index.html` | The list of notes, at aezmo.com/notes. |
 | `notes/sponsored-post-contract-x.html` | The first note, at aezmo.com/notes/sponsored-post-contract-x. Each note is one file in `notes/`. |
+| `notes/finance-creators-paid-partnerships-x.html` | The second note, at aezmo.com/notes/finance-creators-paid-partnerships-x. |
 | `404.html` | The "page not found" page. Vercel shows it for any address that does not exist. |
 | `robots.txt` | Tells search engines and AI assistants what they may read. |
 | `sitemap.xml` | The list of pages for search engines. |
@@ -42,7 +43,7 @@ Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` 
 
 ## Notes (aezmo.com/notes)
 
-Short answers to the questions creators and brands ask about paid work on X. Started on 9 December 2026 with one note. `notes/index.html` is the list. Each note is its own file in `notes/`, served without `.html`. The home page links to the list from its footer.
+Short answers to the questions creators and brands ask about paid work on X. Started on 9 December 2026. Two notes so far. `notes/index.html` is the list. Each note is its own file in `notes/`, served without `.html`. The home page links to the list from its footer.
 
 The rules for every note:
 
@@ -54,10 +55,12 @@ The rules for every note:
 
 To add a note:
 
-1. Copy `notes/sponsored-post-contract-x.html` and rename it. The file name becomes the address.
+1. Copy `notes/sponsored-post-contract-x.html` and rename it. The file name becomes the address. Keep both classes on the headline.
 2. Change the title, the description, the `og:` lines, the canonical address and the site data in the `<head>`. The headline, the dates and the author in the site data must match the ones on the page.
-3. Add the note to the list in `notes/index.html`: on the page, and in that page's site data.
-4. Add its address to `sitemap.xml`.
+3. Add the note to the top of the list in `notes/index.html`: on the page, and in that page's site data, where the positions count from 1.
+4. If the note's list of sections does not have ten items, set `--toc-rows` on that list to half the number of items, rounded up. It keeps the two columns even.
+5. Link the note from a related one, in the closing block of each.
+6. Add its address to `sitemap.xml`.
 
 When you re-read a note's sources, change "Sources last checked" on the page. Change `dateModified`, `article:modified_time` and the sitemap's `lastmod` only when the text itself changed.
 
