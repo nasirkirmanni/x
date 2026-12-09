@@ -1,6 +1,6 @@
 # Agency website
 
-A static site: one main page, plus About, Privacy and a "page not found" page. No build step and no dependencies: plain HTML, CSS and JavaScript.
+A static site: one main page, plus Notes, About, Privacy and a "page not found" page. No build step and no dependencies: plain HTML, CSS and JavaScript.
 
 ## Live site
 
@@ -27,16 +27,41 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `assets/img/favicon.svg` | Browser-tab icon (the placeholder mark). |
 | `assets/img/og.png` | The picture shown when a link to the site is shared (1200 × 630). |
 | `assets/img/logo.png` | The mark on a black square (512 × 512). The site data names it as Aezmo's logo. |
+| `notes/index.html` | The list of notes, at aezmo.com/notes. |
+| `notes/sponsored-post-contract-x.html` | The first note, at aezmo.com/notes/sponsored-post-contract-x. Each note is one file in `notes/`. |
 | `404.html` | The "page not found" page. Vercel shows it for any address that does not exist. |
 | `robots.txt` | Tells search engines and AI assistants what they may read. |
 | `sitemap.xml` | The list of pages for search engines. |
 | `BingSiteAuth.xml` | Proves to Bing Webmaster Tools that the site is yours. Do not delete it. |
 | `api/cal-tomorrow.js` | The nightly Cal.com job (see "Booking rules" below). |
-| `vercel.json` | Clean URLs, the redirects to aezmo.com, and the nightly job's schedule. |
+| `vercel.json` | Clean URLs, one address per page (an address ending in `/` forwards to the one without it), the redirects to aezmo.com, and the nightly job's schedule. |
 
 ## The About page (hidden for now)
 
 Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` from the three About links in `index.html`, and remove the `/about` line from `redirects` in `vercel.json`. Then add `https://aezmo.com/about` to `sitemap.xml`.
+
+## Notes (aezmo.com/notes)
+
+Short answers to the questions creators and brands ask about paid work on X. Started on 9 December 2026 with one note. `notes/index.html` is the list. Each note is its own file in `notes/`, served without `.html`. The home page links to the list from its footer.
+
+The rules for every note:
+
+- One question per page, and the question is the title.
+- The answer comes first, in two or three sentences of plain text. Never inside a tab, an expandable row, a PDF or an image.
+- Every fact links to its source. A line with no link is Aezmo's own position, and the page says so.
+- The page shows who wrote it, the day it was published and the day its sources were last checked.
+- No invented numbers, clients or results.
+
+To add a note:
+
+1. Copy `notes/sponsored-post-contract-x.html` and rename it. The file name becomes the address.
+2. Change the title, the description, the `og:` lines, the canonical address and the site data in the `<head>`. The headline, the dates and the author in the site data must match the ones on the page.
+3. Add the note to the list in `notes/index.html`: on the page, and in that page's site data.
+4. Add its address to `sitemap.xml`.
+
+When you re-read a note's sources, change "Sources last checked" on the page. Change `dateModified`, `article:modified_time` and the sitemap's `lastmod` only when the text itself changed.
+
+Links and files in `notes/` start with `/`, for example `/assets/css/styles.css`, because the pages sit one folder down. Their styles are the "Notes" block in `styles.css`, which builds on the privacy page's layout.
 
 ## Set the name
 
@@ -52,7 +77,7 @@ If the name ever changes, search this folder for "Aezmo" and change every one, t
 The site says the same thing about itself everywhere: "Aezmo is a management and representation agency for technology and fintech creators on X." That sentence is the description, the first line under the headline, and the description in the site data. Keep them the same.
 
 - **`robots.txt`** lets every crawler read the site, search engines and AI assistants alike. It only keeps them out of `/api/`, and it points to the sitemap.
-- **`sitemap.xml`** lists the home page and the privacy page. Add a page here when you add one, and change its `lastmod` date when its content really changes.
+- **`sitemap.xml`** lists the home page, the Notes pages and the privacy page. Add a page here when you add one, and change its `lastmod` date when its content really changes.
 - **Site data.** The `<script type="application/ld+json">` block in the `<head>` of `index.html` tells search engines what Aezmo is (an Organization) and what the site is called (a WebSite). It holds only what is true. It names one person, Nasir Kirmani, as someone who works at Aezmo (`employee`), with links to nasirk.com, X and LinkedIn, and gives no title. It has no email or address yet. When Aezmo has a page of its own on another site, such as a LinkedIn company page, add that page to the Organization as `sameAs`.
 - **The X profile.** Aezmo's official profile on X is @nasirkirmanii. It is written in three places, and they must agree: `xHandle` in `site.config.js`, the "On X" link in section 08 of `index.html` (there so the link exists without JavaScript), and the site data.
 - **Link preview.** `og:image` and `twitter:image` point to `assets/img/og.png`, and `twitter:card` asks X for the large card. Its source, `og-image.html`, is kept outside this repo; it is drawn at 1200 × 630. Sites keep a copy of a preview, so a change can take days to show on links shared before.
