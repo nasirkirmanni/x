@@ -1,6 +1,6 @@
 # Agency website
 
-A static site: one main page, plus Notes, About, Privacy and a "page not found" page. No build step and no dependencies: plain HTML, CSS and JavaScript.
+A static site: one main page, plus Notes, Privacy and a "page not found" page. No build step and no dependencies: plain HTML, CSS and JavaScript.
 
 ## Live site
 
@@ -19,7 +19,6 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | File | What it holds |
 |---|---|
 | `index.html` | All structure and wording. Each section starts with a comment such as `<!-- 03 Management -->`. |
-| `about.html` | The About page, at aezmo.com/about. Its navigation and footer are copies of the ones in `index.html`, so change both. |
 | `assets/css/styles.css` | All styling. Colours, fonts and spacing are variables at the top. |
 | `assets/js/main.js` | Motion and behaviour: the hero figure, scroll effects, menu, accordions, form. |
 | `assets/js/site.config.js` | **The agency name, contact details and form address.** |
@@ -37,9 +36,9 @@ Double-click `index.html`, or serve the folder with any static server. Fonts loa
 | `api/cal-tomorrow.js` | The nightly Cal.com job (see "Booking rules" below). |
 | `vercel.json` | Clean URLs, one address per page (an address ending in `/` forwards to the one without it), the redirects to aezmo.com, and the nightly job's schedule. |
 
-## The About page (hidden for now)
+## The About page (deleted)
 
-Hidden since 8 December 2026. To bring it back, remove `hidden data-about-link` from the three About links in `index.html`, and remove the `/about` line from `redirects` in `vercel.json`. Then add `https://aezmo.com/about` to `sitemap.xml`.
+Hidden on 8 December 2026 and deleted on 11 December 2026 at the owner's request: `about.html`, its links, its styles and its animated figure are gone. aezmo.com/about now redirects permanently to the home page (in `vercel.json`). The old page is still in git history if it is ever wanted again.
 
 ## Notes (aezmo.com/notes)
 
